@@ -225,8 +225,8 @@ export function Assistant() {
 
       <div className="border-t border-border/60 bg-background/40 px-4 py-3 text-center text-xs text-muted-foreground">
         {finished
-          ? "Podés reiniciar para probar con otro perfil de negocio."
-          : "Elegí una opción para seguir. Tus respuestas se quedan solo en tu dispositivo."}
+          ? "Puedes reiniciar la conversación para probar con otro perfil de negocio."
+          : "Selecciona una opción para continuar. Tus respuestas quedan solo en tu dispositivo."}
       </div>
     </div>
   );
