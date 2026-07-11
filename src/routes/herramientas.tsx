@@ -24,8 +24,8 @@ function Herramientas() {
               <span className="bg-[image:var(--gradient-hero)] bg-clip-text text-transparent">herramientas</span>
             </h1>
             <p className="mt-4 text-lg text-muted-foreground">
-              Herramientas reales y actualizadas, con acceso oficial verificado. Filtrá según los dispositivos que
-              usás y el presupuesto que tenés.
+              Herramientas reales y actualizadas, con acceso oficial verificado. Filtra según los dispositivos que
+              usas y el presupuesto que tienes.
             </p>
           </div>
         </div>

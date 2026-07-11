@@ -5,7 +5,7 @@ export const Route = createFileRoute("/proteger")({
   head: () => ({
     meta: [
       { title: "Proteger · Cuida tu Negocio" },
-      { name: "description", content: "Blindá dispositivos, cuentas y datos de clientes con herramientas simples y confiables." },
+      { name: "description", content: "Blinda dispositivos, cuentas y datos de clientes con herramientas simples y confiables." },
     ],
   }),
   component: () => (

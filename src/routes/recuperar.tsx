@@ -18,8 +18,8 @@ export const Route = createFileRoute("/recuperar")({
       quickWins={[
         "Activá una copia automática de tus documentos en Google Drive u OneDrive.",
         "Guardá una copia mensual en un disco externo o servicio como Backblaze.",
-        "Si borraste algo sin querer, probá con Recuva (PC) o DiskDigger (móvil).",
-        "Escribí en un papel los pasos a seguir si te roban el celular o falla la PC.",
+        "Si borraste algo sin querer, prueba con Recuva (PC) o DiskDigger (móvil).",
+        "Escribe en un papel los pasos a seguir si te roban el celular o falla la PC.",
       ]}
     />
   ),
