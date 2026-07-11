@@ -134,7 +134,7 @@ export function Assistant() {
         updated.push({
           role: "bot-recommend",
           tools,
-          summary: `Listo. Basado en tu negocio, este es tu kit recomendado (${tools.length} herramientas):`,
+          summary: `Excelente. Basándome en tu perfil, este es el kit de herramientas que te recomiendo (${tools.length} herramientas seleccionadas para tu negocio):`,
         });
       }
       return updated;
