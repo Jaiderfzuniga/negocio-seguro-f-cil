@@ -1,6 +1,7 @@
 import { ArrowUpRight, Smartphone, Monitor, Laptop } from "lucide-react";
 import type { Tool } from "@/data/tools";
 import { BUDGET_LABEL, DEVICE_LABEL } from "@/data/tools";
+import { Logo } from "./Logo";
 
 const pillarBadgeClass: Record<Tool["pillar"], string> = {
   identificar: "badge-identify",
@@ -31,13 +32,8 @@ export function ToolCard({ tool }: { tool: Tool }) {
       <div className="absolute inset-x-0 -top-px h-px bg-gradient-to-r from-transparent via-primary/60 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
 
       <div className="mb-4 flex items-start justify-between gap-3">
-        <div className="grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-xl border border-border/60 bg-background p-1.5">
-          <img
-            src={tool.logo}
-            alt={`${tool.name} logo`}
-            className="h-full w-full object-contain"
-            loading="lazy"
-          />
+        <div className="grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-xl border border-border/60 bg-white p-1.5">
+          <Logo name={tool.name} domain={tool.domain} />
         </div>
         <ArrowUpRight className="h-5 w-5 shrink-0 text-muted-foreground transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary" />
       </div>

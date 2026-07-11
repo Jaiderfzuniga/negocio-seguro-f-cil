@@ -45,50 +45,53 @@
 :root {
   --radius: 0.75rem;
 
-  /* Futuristic dark base */
-  --background: oklch(0.16 0.03 260);
-  --foreground: oklch(0.97 0.01 240);
+  /* Deep space futuristic base */
+  --background: oklch(0.14 0.025 265);
+  --foreground: oklch(0.97 0.008 240);
 
-  --card: oklch(0.21 0.035 262);
-  --card-foreground: oklch(0.97 0.01 240);
-  --popover: oklch(0.19 0.035 262);
-  --popover-foreground: oklch(0.97 0.01 240);
+  --card: oklch(0.19 0.028 265);
+  --card-foreground: oklch(0.97 0.008 240);
+  --popover: oklch(0.17 0.028 265);
+  --popover-foreground: oklch(0.97 0.008 240);
 
-  --primary: oklch(0.78 0.19 205);
-  --primary-foreground: oklch(0.15 0.03 260);
+  --primary: oklch(0.74 0.16 220);
+  --primary-foreground: oklch(0.14 0.025 265);
 
-  --secondary: oklch(0.27 0.04 262);
-  --secondary-foreground: oklch(0.97 0.01 240);
+  --secondary: oklch(0.26 0.035 265);
+  --secondary-foreground: oklch(0.97 0.008 240);
 
-  --muted: oklch(0.24 0.03 262);
-  --muted-foreground: oklch(0.72 0.03 250);
+  --muted: oklch(0.23 0.03 265);
+  --muted-foreground: oklch(0.72 0.025 250);
 
-  --accent: oklch(0.7 0.2 310);
-  --accent-foreground: oklch(0.15 0.03 260);
+  --accent: oklch(0.7 0.15 270);
+  --accent-foreground: oklch(0.14 0.025 265);
 
-  --destructive: oklch(0.65 0.24 25);
+  --destructive: oklch(0.65 0.2 22);
   --destructive-foreground: oklch(0.98 0.01 240);
 
-  --border: oklch(0.32 0.04 262 / 0.6);
-  --input: oklch(0.3 0.04 262);
-  --ring: oklch(0.78 0.19 205);
+  --border: oklch(0.3 0.035 265 / 0.6);
+  --input: oklch(0.28 0.035 265);
+  --ring: oklch(0.74 0.16 220);
 
-  /* Pillar colors */
-  --identify: oklch(0.78 0.18 205);        /* cyan */
-  --identify-foreground: oklch(0.15 0.03 260);
-  --protect: oklch(0.7 0.2 300);           /* violet */
+  /* Pillar colors — analogous cool spectrum, distinguishable but harmonious */
+  --identify: oklch(0.76 0.14 220);          /* sky blue */
+  --identify-foreground: oklch(0.14 0.025 265);
+  --protect: oklch(0.7 0.16 275);            /* indigo violet */
   --protect-foreground: oklch(0.98 0.01 240);
-  --recover: oklch(0.78 0.19 155);         /* emerald */
-  --recover-foreground: oklch(0.15 0.03 260);
+  --recover: oklch(0.76 0.13 185);           /* teal */
+  --recover-foreground: oklch(0.14 0.025 265);
 
-  --gradient-hero: linear-gradient(135deg, oklch(0.78 0.19 205) 0%, oklch(0.7 0.2 300) 50%, oklch(0.78 0.19 155) 100%);
-  --gradient-identify: linear-gradient(135deg, oklch(0.78 0.18 205), oklch(0.6 0.16 220));
-  --gradient-protect: linear-gradient(135deg, oklch(0.7 0.2 300), oklch(0.55 0.22 285));
-  --gradient-recover: linear-gradient(135deg, oklch(0.78 0.19 155), oklch(0.6 0.16 170));
+  --gradient-hero: linear-gradient(120deg,
+    oklch(0.76 0.14 220) 0%,
+    oklch(0.7 0.16 265) 55%,
+    oklch(0.72 0.14 195) 100%);
+  --gradient-identify: linear-gradient(135deg, oklch(0.78 0.14 220), oklch(0.6 0.14 235));
+  --gradient-protect:  linear-gradient(135deg, oklch(0.72 0.16 275), oklch(0.58 0.17 260));
+  --gradient-recover:  linear-gradient(135deg, oklch(0.78 0.13 185), oklch(0.62 0.13 200));
 
-  --shadow-glow: 0 0 40px oklch(0.78 0.19 205 / 0.35);
-  --shadow-glow-protect: 0 0 40px oklch(0.7 0.2 300 / 0.35);
-  --shadow-glow-recover: 0 0 40px oklch(0.78 0.19 155 / 0.35);
+  --shadow-glow:         0 0 40px oklch(0.74 0.16 220 / 0.30);
+  --shadow-glow-protect: 0 0 40px oklch(0.7 0.16 275 / 0.30);
+  --shadow-glow-recover: 0 0 40px oklch(0.76 0.13 185 / 0.30);
 }
 
 .dark {
@@ -111,19 +114,19 @@
 .grid-bg {
   position: absolute; inset: 0;
   background-image:
-    linear-gradient(to right, oklch(0.78 0.19 205 / 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, oklch(0.78 0.19 205 / 0.08) 1px, transparent 1px);
-  background-size: 48px 48px;
+    linear-gradient(to right, oklch(0.74 0.16 220 / 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, oklch(0.74 0.16 220 / 0.09) 1px, transparent 1px);
+  background-size: 52px 52px;
   mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black 40%, transparent 100%);
-  animation: grid-pan 24s linear infinite;
+  animation: grid-pan 28s linear infinite;
 }
 .grid-bg::after {
   content: "";
   position: absolute; inset: 0;
-  background: radial-gradient(circle at 20% 20%, oklch(0.78 0.19 205 / 0.25), transparent 40%),
-              radial-gradient(circle at 80% 30%, oklch(0.7 0.2 300 / 0.25), transparent 45%),
-              radial-gradient(circle at 50% 90%, oklch(0.78 0.19 155 / 0.2), transparent 50%);
-  animation: pulse-glow 8s ease-in-out infinite alternate;
+  background: radial-gradient(circle at 15% 20%, oklch(0.74 0.16 220 / 0.28), transparent 45%),
+              radial-gradient(circle at 85% 30%, oklch(0.7 0.16 275 / 0.22), transparent 45%),
+              radial-gradient(circle at 50% 95%, oklch(0.76 0.13 185 / 0.18), transparent 55%);
+  animation: pulse-glow 9s ease-in-out infinite alternate;
 }
 @keyframes grid-pan {
   0% { background-position: 0 0, 0 0; }

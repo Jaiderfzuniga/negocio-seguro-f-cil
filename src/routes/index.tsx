@@ -31,7 +31,7 @@ const PILLARS = [
     to: "/proteger",
     icon: ShieldCheck,
     title: "Proteger",
-    desc: "Blindá dispositivos, cuentas y datos de tus clientes con hábitos simples y herramientas confiables.",
+    desc: "Blinda dispositivos, cuentas y datos de tus clientes con hábitos simples y herramientas confiables.",
     color: "protect",
     gradient: "var(--gradient-protect)",
   },
@@ -58,7 +58,7 @@ function Home() {
               Ciberseguridad para microcomercios
             </span>
             <h1 className="mt-5 font-display text-4xl font-bold leading-[1.05] tracking-tight md:text-6xl lg:text-7xl">
-              Cuidá tu negocio con un método{" "}
+              Cuida tu negocio con un método{" "}
               <span className="bg-[image:var(--gradient-hero)] bg-clip-text text-transparent">simple de 3 pasos</span>
             </h1>
             <p className="mt-6 text-lg text-muted-foreground md:text-xl">
@@ -92,7 +92,7 @@ function Home() {
             Tres pasos para dormir tranquilo
           </h2>
           <p className="mt-3 text-muted-foreground">
-            No necesitás ser experto. Seguí estos tres pilares y vas a estar más protegido que la mayoría.
+            No necesitas ser experto. Sigue estos tres pilares y estarás más protegido que la mayoría.
           </p>
         </div>
 
@@ -165,7 +165,7 @@ function Home() {
               ¿No sabés por dónde empezar?
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-              Contanos cómo es tu negocio y armamos un kit de herramientas personalizado en menos de un minuto.
+              Cuéntanos cómo es tu negocio y creamos un kit de herramientas personalizado en menos de un minuto.
             </p>
             <Link
               to="/asistente"

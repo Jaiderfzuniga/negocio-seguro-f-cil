@@ -22,7 +22,7 @@ function AsistentePage() {
             Tu <span className="bg-[image:var(--gradient-hero)] bg-clip-text text-transparent">asistente</span> de ciberseguridad
           </h1>
           <p className="mt-2 text-muted-foreground">
-            Contame cómo es tu negocio y te armo un kit personalizado de herramientas.
+            Cuéntame cómo es tu negocio y te armo un kit personalizado de herramientas.
           </p>
         </div>
         <Assistant />

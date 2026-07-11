@@ -16,10 +16,10 @@ export const Route = createFileRoute("/identificar")({
         "También significa detectar a tiempo si algo raro está pasando: una contraseña filtrada, un enlace sospechoso o un sitio web con virus.",
       ]}
       quickWins={[
-        "Anotá qué cuentas usás para trabajar (correo, redes, banco, ventas).",
+        "Anota qué cuentas usas para trabajar (correo, redes, banco, ventas).",
         "Revisá si tu email ya se filtró alguna vez en Have I Been Pwned.",
         "Antes de abrir un archivo que te enviaron, escaneálo en VirusTotal.",
-        "Chequeá si tu sitio web tiene virus con Sucuri SiteCheck.",
+        "Verifica si tu sitio web tiene virus con Sucuri SiteCheck.",
       ]}
     />
   ),

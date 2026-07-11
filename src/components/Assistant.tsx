@@ -20,16 +20,16 @@ type Step = {
 const STEPS: Step[] = [
   {
     key: "dispositivo",
-    question: "¡Hola! Soy tu asistente 👋. ¿Qué dispositivos usás en tu negocio?",
+    question: "¡Hola! Soy tu asistente de ciberseguridad. Para empezar, ¿qué dispositivos usas para trabajar en tu negocio?",
     options: [
       { value: "movil", label: "Solo el celular" },
       { value: "pc", label: "Solo la computadora" },
-      { value: "ambos", label: "Móvil y PC" },
+      { value: "ambos", label: "Móvil y computadora" },
     ],
   },
   {
     key: "empleados",
-    question: "¿Cuántas personas trabajan con vos?",
+    question: "Perfecto. ¿Cuántas personas trabajan contigo actualmente?",
     options: [
       { value: "1", label: "Solo yo" },
       { value: "2-5", label: "Entre 2 y 5" },
@@ -38,32 +38,32 @@ const STEPS: Step[] = [
   },
   {
     key: "actividad",
-    question: "¿A qué se dedica tu negocio?",
+    question: "Cuéntame un poco más: ¿a qué se dedica principalmente tu negocio?",
     options: [
-      { value: "tienda", label: "Tienda física" },
-      { value: "online", label: "Venta online / redes" },
+      { value: "tienda", label: "Tienda o local físico" },
+      { value: "online", label: "Ventas online o por redes" },
       { value: "servicios", label: "Servicios profesionales" },
       { value: "mixto", label: "Un poco de todo" },
     ],
   },
   {
     key: "presupuesto",
-    question: "¿Cuánto podés invertir por ahora?",
+    question: "¿Cuánto puedes invertir en ciberseguridad por ahora?",
     options: [
-      { value: "gratis", label: "Solo gratis" },
-      { value: "freemium", label: "Gratis con opción de pago" },
-      { value: "pago", label: "Puedo pagar por algo bueno" },
-      { value: "cualquiera", label: "Mostrame todo" },
+      { value: "gratis", label: "Solo herramientas gratuitas" },
+      { value: "freemium", label: "Prefiero gratis, pero puedo pagar algo" },
+      { value: "pago", label: "Puedo invertir en soluciones completas" },
+      { value: "cualquiera", label: "Muéstrame todas las opciones" },
     ],
   },
   {
     key: "prioridad",
-    question: "¿Qué es lo más urgente para vos hoy?",
+    question: "Última pregunta: ¿qué es lo más importante para ti en este momento?",
     options: [
-      { value: "identificar", label: "Saber si ya me atacaron" },
+      { value: "identificar", label: "Saber si mis datos ya fueron filtrados" },
       { value: "proteger", label: "Blindar mis cuentas y equipos" },
-      { value: "recuperar", label: "Tener copias de seguridad" },
-      { value: "todo", label: "Un plan completo" },
+      { value: "recuperar", label: "Tener copias de seguridad confiables" },
+      { value: "todo", label: "Quiero un plan completo" },
     ],
   },
 ];
@@ -134,7 +134,7 @@ export function Assistant() {
         updated.push({
           role: "bot-recommend",
           tools,
-          summary: `Listo. Basado en tu negocio, este es tu kit recomendado (${tools.length} herramientas):`,
+          summary: `Excelente. Basándome en tu perfil, este es el kit de herramientas que te recomiendo (${tools.length} herramientas seleccionadas para tu negocio):`,
         });
       }
       return updated;
@@ -225,8 +225,8 @@ export function Assistant() {
 
       <div className="border-t border-border/60 bg-background/40 px-4 py-3 text-center text-xs text-muted-foreground">
         {finished
-          ? "Podés reiniciar para probar con otro perfil de negocio."
-          : "Elegí una opción para seguir. Tus respuestas se quedan solo en tu dispositivo."}
+          ? "Puedes reiniciar la conversación para probar con otro perfil de negocio."
+          : "Selecciona una opción para continuar. Tus respuestas quedan solo en tu dispositivo."}
       </div>
     </div>
   );

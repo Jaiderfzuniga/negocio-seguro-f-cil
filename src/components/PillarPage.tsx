@@ -50,7 +50,7 @@ export function PillarPage({ pillar, intro, quickWins }: Props) {
           ))}
         </div>
         <div className="rounded-2xl border border-border/60 bg-card p-6">
-          <h3 className="font-display text-lg font-semibold">Empezá con estas acciones simples</h3>
+          <h3 className="font-display text-lg font-semibold">Empieza con estas acciones simples</h3>
           <ul className="mt-4 space-y-3">
             {quickWins.map((w, i) => (
               <li key={i} className="flex gap-3 text-sm text-muted-foreground">
