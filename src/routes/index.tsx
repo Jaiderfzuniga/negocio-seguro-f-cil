@@ -89,7 +89,7 @@ function Home() {
         <div className="mb-12 max-w-2xl fade-up">
           <p className="text-sm font-medium uppercase tracking-widest text-primary">El método</p>
           <h2 className="mt-2 font-display text-3xl font-bold md:text-4xl">
-            Tres pasos para dormir tranquilo(a)
+            Tres pasos para dormir tranquilo
           </h2>
           <p className="mt-3 text-muted-foreground">
             No necesitas ser experto. Sigue estos tres pilares y estarás más protegido que la mayoría.
