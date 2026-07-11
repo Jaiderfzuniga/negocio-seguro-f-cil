@@ -9,8 +9,38 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as RecuperarRouteImport } from './routes/recuperar'
+import { Route as ProtegerRouteImport } from './routes/proteger'
+import { Route as IdentificarRouteImport } from './routes/identificar'
+import { Route as HerramientasRouteImport } from './routes/herramientas'
+import { Route as AsistenteRouteImport } from './routes/asistente'
 import { Route as IndexRouteImport } from './routes/index'
 
+const RecuperarRoute = RecuperarRouteImport.update({
+  id: '/recuperar',
+  path: '/recuperar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProtegerRoute = ProtegerRouteImport.update({
+  id: '/proteger',
+  path: '/proteger',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IdentificarRoute = IdentificarRouteImport.update({
+  id: '/identificar',
+  path: '/identificar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HerramientasRoute = HerramientasRouteImport.update({
+  id: '/herramientas',
+  path: '/herramientas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AsistenteRoute = AsistenteRouteImport.update({
+  id: '/asistente',
+  path: '/asistente',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -19,28 +49,102 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/asistente': typeof AsistenteRoute
+  '/herramientas': typeof HerramientasRoute
+  '/identificar': typeof IdentificarRoute
+  '/proteger': typeof ProtegerRoute
+  '/recuperar': typeof RecuperarRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/asistente': typeof AsistenteRoute
+  '/herramientas': typeof HerramientasRoute
+  '/identificar': typeof IdentificarRoute
+  '/proteger': typeof ProtegerRoute
+  '/recuperar': typeof RecuperarRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/asistente': typeof AsistenteRoute
+  '/herramientas': typeof HerramientasRoute
+  '/identificar': typeof IdentificarRoute
+  '/proteger': typeof ProtegerRoute
+  '/recuperar': typeof RecuperarRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/asistente'
+    | '/herramientas'
+    | '/identificar'
+    | '/proteger'
+    | '/recuperar'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/asistente'
+    | '/herramientas'
+    | '/identificar'
+    | '/proteger'
+    | '/recuperar'
+  id:
+    | '__root__'
+    | '/'
+    | '/asistente'
+    | '/herramientas'
+    | '/identificar'
+    | '/proteger'
+    | '/recuperar'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AsistenteRoute: typeof AsistenteRoute
+  HerramientasRoute: typeof HerramientasRoute
+  IdentificarRoute: typeof IdentificarRoute
+  ProtegerRoute: typeof ProtegerRoute
+  RecuperarRoute: typeof RecuperarRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/recuperar': {
+      id: '/recuperar'
+      path: '/recuperar'
+      fullPath: '/recuperar'
+      preLoaderRoute: typeof RecuperarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/proteger': {
+      id: '/proteger'
+      path: '/proteger'
+      fullPath: '/proteger'
+      preLoaderRoute: typeof ProtegerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/identificar': {
+      id: '/identificar'
+      path: '/identificar'
+      fullPath: '/identificar'
+      preLoaderRoute: typeof IdentificarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/herramientas': {
+      id: '/herramientas'
+      path: '/herramientas'
+      fullPath: '/herramientas'
+      preLoaderRoute: typeof HerramientasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/asistente': {
+      id: '/asistente'
+      path: '/asistente'
+      fullPath: '/asistente'
+      preLoaderRoute: typeof AsistenteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -53,17 +157,12 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AsistenteRoute: AsistenteRoute,
+  HerramientasRoute: HerramientasRoute,
+  IdentificarRoute: IdentificarRoute,
+  ProtegerRoute: ProtegerRoute,
+  RecuperarRoute: RecuperarRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
