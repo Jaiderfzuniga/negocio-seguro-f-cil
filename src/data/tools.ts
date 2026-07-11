@@ -10,13 +10,9 @@ export interface Tool {
   device: Device;
   budget: Budget;
   url: string;
-  logo: string; // logo URL
+  domain: string; // used to resolve logo via Logo component
   tags?: string[];
 }
-
-// Logos from official brand sources (Google favicon service as safe fallback)
-const favicon = (domain: string, size = 128) =>
-  `https://www.google.com/s2/favicons?domain=${domain}&sz=${size}`;
 
 export const TOOLS: Tool[] = [
   // === IDENTIFICAR ===
@@ -28,7 +24,7 @@ export const TOOLS: Tool[] = [
     device: "ambos",
     budget: "gratis",
     url: "https://haveibeenpwned.com/",
-    logo: favicon("haveibeenpwned.com"),
+    domain: "haveibeenpwned.com",
     tags: ["email", "brechas"],
   },
   {
@@ -39,7 +35,7 @@ export const TOOLS: Tool[] = [
     device: "ambos",
     budget: "gratis",
     url: "https://www.virustotal.com/",
-    logo: favicon("virustotal.com"),
+    domain: "virustotal.com",
     tags: ["escaneo", "enlaces"],
   },
   {
@@ -50,18 +46,18 @@ export const TOOLS: Tool[] = [
     device: "ambos",
     budget: "gratis",
     url: "https://transparencyreport.google.com/safe-browsing/search",
-    logo: favicon("google.com"),
+    domain: "google.com",
     tags: ["phishing"],
   },
   {
     id: "mozilla-monitor",
     name: "Mozilla Monitor",
-    description: "Recibe avisos cuando tus datos aparezcan en una filtración pública.",
+    description: "Te avisa cuando tus datos aparecen en una filtración pública para que reacciones a tiempo.",
     pillar: "identificar",
     device: "ambos",
     budget: "freemium",
     url: "https://monitor.mozilla.org/",
-    logo: favicon("mozilla.org"),
+    domain: "mozilla.org",
     tags: ["alertas"],
   },
   {
@@ -72,7 +68,7 @@ export const TOOLS: Tool[] = [
     device: "ambos",
     budget: "gratis",
     url: "https://sitecheck.sucuri.net/",
-    logo: favicon("sucuri.net"),
+    domain: "sucuri.net",
     tags: ["web", "malware"],
   },
 
@@ -85,7 +81,7 @@ export const TOOLS: Tool[] = [
     device: "ambos",
     budget: "freemium",
     url: "https://bitwarden.com/",
-    logo: favicon("bitwarden.com"),
+    domain: "bitwarden.com",
     tags: ["contraseñas"],
   },
   {
@@ -96,7 +92,7 @@ export const TOOLS: Tool[] = [
     device: "ambos",
     budget: "pago",
     url: "https://1password.com/",
-    logo: favicon("1password.com"),
+    domain: "1password.com",
     tags: ["contraseñas", "equipos"],
   },
   {
@@ -107,7 +103,7 @@ export const TOOLS: Tool[] = [
     device: "pc",
     budget: "gratis",
     url: "https://keepassxc.org/",
-    logo: favicon("keepassxc.org"),
+    domain: "keepassxc.org",
     tags: ["offline"],
   },
   {
@@ -118,7 +114,7 @@ export const TOOLS: Tool[] = [
     device: "movil",
     budget: "gratis",
     url: "https://safety.google/authentication/",
-    logo: favicon("google.com"),
+    domain: "google.com",
     tags: ["2FA"],
   },
   {
@@ -129,7 +125,7 @@ export const TOOLS: Tool[] = [
     device: "movil",
     budget: "gratis",
     url: "https://www.microsoft.com/security/mobile-authenticator-app",
-    logo: favicon("microsoft.com"),
+    domain: "microsoft.com",
     tags: ["2FA"],
   },
   {
@@ -140,7 +136,7 @@ export const TOOLS: Tool[] = [
     device: "ambos",
     budget: "freemium",
     url: "https://www.malwarebytes.com/",
-    logo: favicon("malwarebytes.com"),
+    domain: "malwarebytes.com",
     tags: ["antivirus"],
   },
   {
@@ -151,7 +147,7 @@ export const TOOLS: Tool[] = [
     device: "pc",
     budget: "gratis",
     url: "https://www.microsoft.com/windows/comprehensive-security",
-    logo: favicon("microsoft.com"),
+    domain: "windows.com",
     tags: ["antivirus"],
   },
   {
@@ -162,7 +158,7 @@ export const TOOLS: Tool[] = [
     device: "ambos",
     budget: "freemium",
     url: "https://protonvpn.com/",
-    logo: favicon("protonvpn.com"),
+    domain: "protonvpn.com",
     tags: ["VPN"],
   },
   {
@@ -173,7 +169,7 @@ export const TOOLS: Tool[] = [
     device: "ambos",
     budget: "gratis",
     url: "https://brave.com/",
-    logo: favicon("brave.com"),
+    domain: "brave.com",
     tags: ["navegador"],
   },
   {
@@ -184,7 +180,7 @@ export const TOOLS: Tool[] = [
     device: "pc",
     budget: "gratis",
     url: "https://ublockorigin.com/",
-    logo: favicon("ublockorigin.com"),
+    domain: "ublockorigin.com",
     tags: ["extensión"],
   },
 
@@ -197,7 +193,7 @@ export const TOOLS: Tool[] = [
     device: "ambos",
     budget: "freemium",
     url: "https://drive.google.com/",
-    logo: favicon("drive.google.com"),
+    domain: "drive.google.com",
     tags: ["nube"],
   },
   {
@@ -208,7 +204,7 @@ export const TOOLS: Tool[] = [
     device: "ambos",
     budget: "freemium",
     url: "https://onedrive.live.com/",
-    logo: favicon("microsoft.com"),
+    domain: "onedrive.live.com",
     tags: ["nube"],
   },
   {
@@ -219,7 +215,7 @@ export const TOOLS: Tool[] = [
     device: "ambos",
     budget: "freemium",
     url: "https://www.dropbox.com/",
-    logo: favicon("dropbox.com"),
+    domain: "dropbox.com",
     tags: ["nube"],
   },
   {
@@ -230,7 +226,7 @@ export const TOOLS: Tool[] = [
     device: "ambos",
     budget: "pago",
     url: "https://www.idrive.com/",
-    logo: favicon("idrive.com"),
+    domain: "idrive.com",
     tags: ["nube", "negocio"],
   },
   {
@@ -241,7 +237,7 @@ export const TOOLS: Tool[] = [
     device: "pc",
     budget: "pago",
     url: "https://www.backblaze.com/cloud-backup",
-    logo: favicon("backblaze.com"),
+    domain: "backblaze.com",
     tags: ["nube"],
   },
   {
@@ -252,7 +248,7 @@ export const TOOLS: Tool[] = [
     device: "pc",
     budget: "gratis",
     url: "https://www.veeam.com/windows-endpoint-server-backup-free.html",
-    logo: favicon("veeam.com"),
+    domain: "veeam.com",
     tags: ["imagen"],
   },
   {
@@ -263,7 +259,7 @@ export const TOOLS: Tool[] = [
     device: "pc",
     budget: "gratis",
     url: "https://clonezilla.org/",
-    logo: favicon("clonezilla.org"),
+    domain: "clonezilla.org",
     tags: ["clonado"],
   },
   {
@@ -274,7 +270,7 @@ export const TOOLS: Tool[] = [
     device: "pc",
     budget: "freemium",
     url: "https://www.ccleaner.com/recuva",
-    logo: favicon("ccleaner.com"),
+    domain: "ccleaner.com",
     tags: ["archivos"],
   },
   {
@@ -285,7 +281,7 @@ export const TOOLS: Tool[] = [
     device: "movil",
     budget: "freemium",
     url: "https://diskdigger.org/mobile",
-    logo: favicon("diskdigger.org"),
+    domain: "diskdigger.org",
     tags: ["móvil", "fotos"],
   },
 ];
