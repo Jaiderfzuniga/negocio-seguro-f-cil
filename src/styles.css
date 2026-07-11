@@ -45,7 +45,57 @@
 :root {
   --radius: 0.75rem;
 
-  /* Deep space futuristic base */
+  /* Light theme — clean, luminous, cool-toned */
+  --background: oklch(0.985 0.005 240);
+  --foreground: oklch(0.2 0.03 265);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.2 0.03 265);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.2 0.03 265);
+
+  --primary: oklch(0.58 0.16 235);
+  --primary-foreground: oklch(0.99 0.005 240);
+
+  --secondary: oklch(0.94 0.015 250);
+  --secondary-foreground: oklch(0.25 0.03 265);
+
+  --muted: oklch(0.95 0.012 250);
+  --muted-foreground: oklch(0.5 0.03 260);
+
+  --accent: oklch(0.6 0.16 270);
+  --accent-foreground: oklch(0.99 0.005 240);
+
+  --destructive: oklch(0.6 0.22 25);
+  --destructive-foreground: oklch(0.99 0.005 240);
+
+  --border: oklch(0.88 0.015 255 / 0.9);
+  --input: oklch(0.9 0.015 255);
+  --ring: oklch(0.58 0.16 235);
+
+  --identify: oklch(0.6 0.16 225);
+  --identify-foreground: oklch(0.99 0.005 240);
+  --protect: oklch(0.58 0.18 275);
+  --protect-foreground: oklch(0.99 0.005 240);
+  --recover: oklch(0.6 0.14 190);
+  --recover-foreground: oklch(0.99 0.005 240);
+
+  --gradient-hero: linear-gradient(120deg,
+    oklch(0.62 0.17 225) 0%,
+    oklch(0.58 0.18 265) 55%,
+    oklch(0.6 0.15 195) 100%);
+  --gradient-identify: linear-gradient(135deg, oklch(0.65 0.16 225), oklch(0.5 0.16 240));
+  --gradient-protect:  linear-gradient(135deg, oklch(0.6 0.18 275), oklch(0.48 0.18 260));
+  --gradient-recover:  linear-gradient(135deg, oklch(0.65 0.14 190), oklch(0.5 0.14 205));
+
+  --shadow-glow:         0 0 40px oklch(0.6 0.16 235 / 0.28);
+  --shadow-glow-protect: 0 0 40px oklch(0.58 0.18 275 / 0.28);
+  --shadow-glow-recover: 0 0 40px oklch(0.6 0.14 190 / 0.28);
+}
+
+.dark {
+  color-scheme: dark;
+
   --background: oklch(0.14 0.025 265);
   --foreground: oklch(0.97 0.008 240);
 
@@ -73,12 +123,11 @@
   --input: oklch(0.28 0.035 265);
   --ring: oklch(0.74 0.16 220);
 
-  /* Pillar colors — analogous cool spectrum, distinguishable but harmonious */
-  --identify: oklch(0.76 0.14 220);          /* sky blue */
+  --identify: oklch(0.76 0.14 220);
   --identify-foreground: oklch(0.14 0.025 265);
-  --protect: oklch(0.7 0.16 275);            /* indigo violet */
+  --protect: oklch(0.7 0.16 275);
   --protect-foreground: oklch(0.98 0.01 240);
-  --recover: oklch(0.76 0.13 185);           /* teal */
+  --recover: oklch(0.76 0.13 185);
   --recover-foreground: oklch(0.14 0.025 265);
 
   --gradient-hero: linear-gradient(120deg,
@@ -94,13 +143,11 @@
   --shadow-glow-recover: 0 0 40px oklch(0.76 0.13 185 / 0.30);
 }
 
-.dark {
-  color-scheme: dark;
-}
-
 @layer base {
   * { border-color: var(--color-border); }
-  html { color-scheme: dark; }
+  html { color-scheme: light; }
+  html.dark { color-scheme: dark; }
+
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);

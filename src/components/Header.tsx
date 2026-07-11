@@ -1,5 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Shield } from "lucide-react";
+import { ThemeToggle } from "@/components/ThemeToggle";
+
 
 const NAV = [
   { to: "/", label: "Inicio" },
@@ -37,14 +39,18 @@ export function Header() {
           ))}
         </nav>
 
-        <Link
-          to="/asistente"
-          className="btn-glow inline-flex items-center gap-1.5 rounded-full bg-[image:var(--gradient-hero)] px-4 py-2 text-xs font-semibold text-primary-foreground md:text-sm"
-        >
-          Recomiéndame
-        </Link>
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
+          <Link
+            to="/asistente"
+            className="btn-glow inline-flex items-center gap-1.5 rounded-full bg-[image:var(--gradient-hero)] px-4 py-2 text-xs font-semibold text-primary-foreground md:text-sm"
+          >
+            Recomiéndame
+          </Link>
+        </div>
       </div>
     </header>
+
   );
 }
 
