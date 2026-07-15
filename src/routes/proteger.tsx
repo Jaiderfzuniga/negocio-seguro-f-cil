@@ -4,22 +4,22 @@ import { PillarPage } from "@/components/PillarPage";
 export const Route = createFileRoute("/proteger")({
   head: () => ({
     meta: [
-      { title: "Proteger · Cuida tu Negocio" },
-      { name: "description", content: "Blinda dispositivos, cuentas y datos de clientes con herramientas simples y confiables." },
+      { title: "Proteger (NIST CSF) · Cuida tu Negocio" },
+      { name: "description", content: "Función Proteger del NIST CSF: refuerce dispositivos, cuentas y datos de sus clientes con herramientas simples." },
     ],
   }),
   component: () => (
     <PillarPage
       pillar="proteger"
       intro={[
-        "Proteger es poner cerraduras a la puerta digital de tu negocio: contraseñas fuertes, verificación en 2 pasos y antivirus.",
-        "Con pequeños hábitos y las herramientas correctas, evitás la mayoría de los ataques comunes.",
+        "Proteger es la segunda función del NIST CSF: poner cerraduras a la puerta digital de su negocio con contraseñas fuertes, verificación en 2 pasos y antivirus.",
+        "Con pequeños hábitos y las herramientas correctas, evita usted la mayoría de los ataques comunes que sufren los microcomercios.",
       ]}
       quickWins={[
-        "Usá un gestor de contraseñas como Bitwarden y no repitas claves entre cuentas.",
-        "Activá la verificación en 2 pasos con Google o Microsoft Authenticator.",
-        "Mantené el antivirus activo (Windows Defender ya viene incluido).",
-        "Usá un navegador como Brave o instalá uBlock Origin para frenar publicidad maliciosa.",
+        "Use un gestor de contraseñas como Bitwarden y no repita claves entre cuentas.",
+        "Active la verificación en 2 pasos con Google o Microsoft Authenticator en su correo y redes.",
+        "Mantenga el antivirus activo (Windows Defender ya viene incluido en su computador).",
+        "Instale un navegador como Brave o la extensión uBlock Origin para frenar publicidad maliciosa.",
       ]}
     />
   ),
