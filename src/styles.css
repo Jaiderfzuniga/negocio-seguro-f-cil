@@ -124,24 +124,24 @@
   --input: oklch(0.28 0.035 265);
   --ring: oklch(0.74 0.16 220);
 
-  --identify: oklch(0.76 0.14 220);
+  --identify: oklch(0.75 0.15 245);
   --identify-foreground: oklch(0.14 0.025 265);
-  --protect: oklch(0.7 0.16 275);
-  --protect-foreground: oklch(0.98 0.01 240);
-  --recover: oklch(0.76 0.13 185);
+  --protect: oklch(0.75 0.15 155);
+  --protect-foreground: oklch(0.14 0.025 265);
+  --recover: oklch(0.78 0.15 70);
   --recover-foreground: oklch(0.14 0.025 265);
 
   --gradient-hero: linear-gradient(120deg,
-    oklch(0.76 0.14 220) 0%,
-    oklch(0.7 0.16 265) 55%,
-    oklch(0.72 0.14 195) 100%);
-  --gradient-identify: linear-gradient(135deg, oklch(0.78 0.14 220), oklch(0.6 0.14 235));
-  --gradient-protect:  linear-gradient(135deg, oklch(0.72 0.16 275), oklch(0.58 0.17 260));
-  --gradient-recover:  linear-gradient(135deg, oklch(0.78 0.13 185), oklch(0.62 0.13 200));
+    oklch(0.75 0.15 245) 0%,
+    oklch(0.75 0.15 155) 55%,
+    oklch(0.78 0.15 70) 100%);
+  --gradient-identify: linear-gradient(135deg, oklch(0.78 0.15 245), oklch(0.6 0.15 255));
+  --gradient-protect:  linear-gradient(135deg, oklch(0.78 0.15 155), oklch(0.6 0.15 165));
+  --gradient-recover:  linear-gradient(135deg, oklch(0.82 0.15 70),  oklch(0.65 0.16 50));
 
-  --shadow-glow:         0 0 40px oklch(0.74 0.16 220 / 0.30);
-  --shadow-glow-protect: 0 0 40px oklch(0.7 0.16 275 / 0.30);
-  --shadow-glow-recover: 0 0 40px oklch(0.76 0.13 185 / 0.30);
+  --shadow-glow:         0 0 40px oklch(0.75 0.15 245 / 0.32);
+  --shadow-glow-protect: 0 0 40px oklch(0.75 0.15 155 / 0.30);
+  --shadow-glow-recover: 0 0 40px oklch(0.78 0.15 70 / 0.32);
 }
 
 @layer base {
