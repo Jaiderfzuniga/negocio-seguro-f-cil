@@ -1,6 +1,7 @@
 export type Pillar = "identificar" | "proteger" | "recuperar";
 export type Device = "movil" | "pc" | "ambos";
 export type Budget = "gratis" | "freemium" | "pago";
+export type Ease = "facil" | "intermedio" | "avanzado";
 
 export interface Tool {
   id: string;
@@ -9,8 +10,9 @@ export interface Tool {
   pillar: Pillar;
   device: Device;
   budget: Budget;
+  ease: Ease;
   url: string;
-  domain: string; // used to resolve logo via Logo component
+  domain: string;
   tags?: string[];
 }
 
@@ -19,13 +21,14 @@ export const TOOLS: Tool[] = [
   {
     id: "hibp",
     name: "Have I Been Pwned",
-    description: "Revisa gratis si tu correo o contraseña se filtró en alguna brecha de datos conocida.",
+    description: "Revise gratis si su correo o contraseña se filtró en alguna brecha de datos conocida.",
     pillar: "identificar",
     device: "ambos",
     budget: "gratis",
+    ease: "facil",
     url: "https://haveibeenpwned.com/",
     domain: "haveibeenpwned.com",
-    tags: ["email", "brechas"],
+    tags: ["correo", "brechas"],
   },
   {
     id: "virustotal",
@@ -34,6 +37,7 @@ export const TOOLS: Tool[] = [
     pillar: "identificar",
     device: "ambos",
     budget: "gratis",
+    ease: "facil",
     url: "https://www.virustotal.com/",
     domain: "virustotal.com",
     tags: ["escaneo", "enlaces"],
@@ -41,10 +45,11 @@ export const TOOLS: Tool[] = [
   {
     id: "safe-browsing",
     name: "Google Safe Browsing",
-    description: "Verifica si un sitio web es peligroso o intenta engañar a tus clientes.",
+    description: "Verifica si un sitio web es peligroso o intenta engañar a sus clientes.",
     pillar: "identificar",
     device: "ambos",
     budget: "gratis",
+    ease: "facil",
     url: "https://transparencyreport.google.com/safe-browsing/search",
     domain: "google.com",
     tags: ["phishing"],
@@ -52,10 +57,11 @@ export const TOOLS: Tool[] = [
   {
     id: "mozilla-monitor",
     name: "Mozilla Monitor",
-    description: "Te avisa cuando tus datos aparecen en una filtración pública para que reacciones a tiempo.",
+    description: "Le avisa cuando sus datos aparecen en una filtración pública para que reaccione a tiempo.",
     pillar: "identificar",
     device: "ambos",
     budget: "freemium",
+    ease: "facil",
     url: "https://monitor.mozilla.org/",
     domain: "mozilla.org",
     tags: ["alertas"],
@@ -63,10 +69,11 @@ export const TOOLS: Tool[] = [
   {
     id: "sucuri",
     name: "Sucuri SiteCheck",
-    description: "Analiza tu página web en busca de virus, malware o problemas de seguridad.",
+    description: "Analiza su página web en busca de virus, malware o problemas de seguridad.",
     pillar: "identificar",
     device: "ambos",
     budget: "gratis",
+    ease: "intermedio",
     url: "https://sitecheck.sucuri.net/",
     domain: "sucuri.net",
     tags: ["web", "malware"],
@@ -76,10 +83,11 @@ export const TOOLS: Tool[] = [
   {
     id: "bitwarden",
     name: "Bitwarden",
-    description: "Guarda todas tus contraseñas cifradas en un solo lugar seguro y sincronizado.",
+    description: "Guarda todas sus contraseñas cifradas en un solo lugar seguro y sincronizado.",
     pillar: "proteger",
     device: "ambos",
     budget: "freemium",
+    ease: "facil",
     url: "https://bitwarden.com/",
     domain: "bitwarden.com",
     tags: ["contraseñas"],
@@ -87,10 +95,11 @@ export const TOOLS: Tool[] = [
   {
     id: "1password",
     name: "1Password",
-    description: "Gestor de contraseñas premium ideal para equipos y negocios pequeños.",
+    description: "Gestor de contraseñas ideal para negocios que quieren compartir claves entre varios empleados.",
     pillar: "proteger",
     device: "ambos",
     budget: "pago",
+    ease: "facil",
     url: "https://1password.com/",
     domain: "1password.com",
     tags: ["contraseñas", "equipos"],
@@ -98,21 +107,23 @@ export const TOOLS: Tool[] = [
   {
     id: "keepassxc",
     name: "KeePassXC",
-    description: "Guarda tus contraseñas de forma local, sin nube, con máxima privacidad.",
+    description: "Guarda sus contraseñas de forma local, sin nube, con máxima privacidad.",
     pillar: "proteger",
     device: "pc",
     budget: "gratis",
+    ease: "avanzado",
     url: "https://keepassxc.org/",
     domain: "keepassxc.org",
-    tags: ["offline"],
+    tags: ["sin conexión"],
   },
   {
     id: "google-auth",
     name: "Google Authenticator",
-    description: "Genera códigos de verificación en 2 pasos para blindar tus cuentas.",
+    description: "Genera códigos de verificación en 2 pasos para reforzar sus cuentas de correo y redes.",
     pillar: "proteger",
     device: "movil",
     budget: "gratis",
+    ease: "facil",
     url: "https://safety.google/authentication/",
     domain: "google.com",
     tags: ["2FA"],
@@ -120,10 +131,11 @@ export const TOOLS: Tool[] = [
   {
     id: "ms-auth",
     name: "Microsoft Authenticator",
-    description: "App gratuita para iniciar sesión con doble verificación en tus servicios.",
+    description: "Aplicación gratuita para iniciar sesión con doble verificación en sus servicios.",
     pillar: "proteger",
     device: "movil",
     budget: "gratis",
+    ease: "facil",
     url: "https://www.microsoft.com/security/mobile-authenticator-app",
     domain: "microsoft.com",
     tags: ["2FA"],
@@ -131,10 +143,11 @@ export const TOOLS: Tool[] = [
   {
     id: "malwarebytes",
     name: "Malwarebytes",
-    description: "Detecta y elimina virus, spyware y programas maliciosos en tus equipos.",
+    description: "Detecta y elimina virus, spyware y programas maliciosos en sus equipos.",
     pillar: "proteger",
     device: "ambos",
     budget: "freemium",
+    ease: "facil",
     url: "https://www.malwarebytes.com/",
     domain: "malwarebytes.com",
     tags: ["antivirus"],
@@ -146,6 +159,7 @@ export const TOOLS: Tool[] = [
     pillar: "proteger",
     device: "pc",
     budget: "gratis",
+    ease: "facil",
     url: "https://www.microsoft.com/windows/comprehensive-security",
     domain: "windows.com",
     tags: ["antivirus"],
@@ -153,10 +167,11 @@ export const TOOLS: Tool[] = [
   {
     id: "proton-vpn",
     name: "Proton VPN",
-    description: "Navega con conexión cifrada para proteger la información de tu negocio.",
+    description: "Navegue con conexión cifrada para proteger la información de su negocio cuando use wifi público.",
     pillar: "proteger",
     device: "ambos",
     budget: "freemium",
+    ease: "intermedio",
     url: "https://protonvpn.com/",
     domain: "protonvpn.com",
     tags: ["VPN"],
@@ -168,6 +183,7 @@ export const TOOLS: Tool[] = [
     pillar: "proteger",
     device: "ambos",
     budget: "gratis",
+    ease: "facil",
     url: "https://brave.com/",
     domain: "brave.com",
     tags: ["navegador"],
@@ -175,10 +191,11 @@ export const TOOLS: Tool[] = [
   {
     id: "ublock",
     name: "uBlock Origin",
-    description: "Extensión que bloquea publicidad maliciosa y sitios de phishing en tu navegador.",
+    description: "Extensión que bloquea publicidad maliciosa y sitios de phishing en su navegador.",
     pillar: "proteger",
     device: "pc",
     budget: "gratis",
+    ease: "intermedio",
     url: "https://ublockorigin.com/",
     domain: "ublockorigin.com",
     tags: ["extensión"],
@@ -188,10 +205,11 @@ export const TOOLS: Tool[] = [
   {
     id: "gdrive",
     name: "Google Drive",
-    description: "Guarda copias de tus archivos importantes en la nube con 15 GB gratis.",
+    description: "Guarde copias de sus archivos importantes en la nube con 15 GB gratis.",
     pillar: "recuperar",
     device: "ambos",
     budget: "freemium",
+    ease: "facil",
     url: "https://drive.google.com/",
     domain: "drive.google.com",
     tags: ["nube"],
@@ -199,10 +217,11 @@ export const TOOLS: Tool[] = [
   {
     id: "onedrive",
     name: "OneDrive",
-    description: "Nube de Microsoft integrada con Windows, ideal para respaldar documentos.",
+    description: "Nube de Microsoft integrada con Windows, ideal para respaldar documentos del negocio.",
     pillar: "recuperar",
     device: "ambos",
     budget: "freemium",
+    ease: "facil",
     url: "https://onedrive.live.com/",
     domain: "onedrive.live.com",
     tags: ["nube"],
@@ -214,6 +233,7 @@ export const TOOLS: Tool[] = [
     pillar: "recuperar",
     device: "ambos",
     budget: "freemium",
+    ease: "facil",
     url: "https://www.dropbox.com/",
     domain: "dropbox.com",
     tags: ["nube"],
@@ -221,10 +241,11 @@ export const TOOLS: Tool[] = [
   {
     id: "idrive",
     name: "IDrive",
-    description: "Copias de seguridad en la nube pensadas para varios equipos de tu negocio.",
+    description: "Copias de seguridad en la nube pensadas para varios equipos de su negocio.",
     pillar: "recuperar",
     device: "ambos",
     budget: "pago",
+    ease: "intermedio",
     url: "https://www.idrive.com/",
     domain: "idrive.com",
     tags: ["nube", "negocio"],
@@ -232,10 +253,11 @@ export const TOOLS: Tool[] = [
   {
     id: "backblaze",
     name: "Backblaze",
-    description: "Respaldo automático e ilimitado de tu computadora por una tarifa fija.",
+    description: "Respaldo automático e ilimitado de su computador por una tarifa fija mensual.",
     pillar: "recuperar",
     device: "pc",
     budget: "pago",
+    ease: "facil",
     url: "https://www.backblaze.com/cloud-backup",
     domain: "backblaze.com",
     tags: ["nube"],
@@ -243,10 +265,11 @@ export const TOOLS: Tool[] = [
   {
     id: "veeam",
     name: "Veeam Agent Free",
-    description: "Crea imágenes completas de tu PC para restaurarlo tal como estaba.",
+    description: "Crea imágenes completas de su PC para restaurarlo tal como estaba.",
     pillar: "recuperar",
     device: "pc",
     budget: "gratis",
+    ease: "avanzado",
     url: "https://www.veeam.com/windows-endpoint-server-backup-free.html",
     domain: "veeam.com",
     tags: ["imagen"],
@@ -258,6 +281,7 @@ export const TOOLS: Tool[] = [
     pillar: "recuperar",
     device: "pc",
     budget: "gratis",
+    ease: "avanzado",
     url: "https://clonezilla.org/",
     domain: "clonezilla.org",
     tags: ["clonado"],
@@ -265,10 +289,11 @@ export const TOOLS: Tool[] = [
   {
     id: "recuva",
     name: "Recuva",
-    description: "Recupera archivos borrados por accidente de tu computadora en pocos pasos.",
+    description: "Recupera archivos borrados por accidente de su computador en pocos pasos.",
     pillar: "recuperar",
     device: "pc",
     budget: "freemium",
+    ease: "facil",
     url: "https://www.ccleaner.com/recuva",
     domain: "ccleaner.com",
     tags: ["archivos"],
@@ -276,10 +301,11 @@ export const TOOLS: Tool[] = [
   {
     id: "diskdigger",
     name: "DiskDigger",
-    description: "Recupera fotos y archivos eliminados directamente desde tu celular.",
+    description: "Recupera fotos y archivos eliminados directamente desde su celular.",
     pillar: "recuperar",
     device: "movil",
     budget: "freemium",
+    ease: "facil",
     url: "https://diskdigger.org/mobile",
     domain: "diskdigger.org",
     tags: ["móvil", "fotos"],
@@ -289,20 +315,20 @@ export const TOOLS: Tool[] = [
 export const PILLAR_META: Record<Pillar, { title: string; short: string; description: string; color: string; }> = {
   identificar: {
     title: "Identificar",
-    short: "Conoce qué proteger",
-    description: "Descubre qué información y dispositivos son clave para tu negocio, y detecta amenazas antes de que hagan daño.",
+    short: "Conozca qué proteger",
+    description: "Descubra qué información y dispositivos son clave para su negocio, y detecte amenazas antes de que hagan daño.",
     color: "identify",
   },
   proteger: {
     title: "Proteger",
-    short: "Blinda tu negocio",
-    description: "Refuerza tus dispositivos, cuentas y datos de clientes con herramientas simples de usar cada día.",
+    short: "Refuerce su negocio",
+    description: "Refuerce sus dispositivos, cuentas y datos de clientes con herramientas simples de usar cada día.",
     color: "protect",
   },
   recuperar: {
     title: "Recuperar",
-    short: "Vuelve a operar",
-    description: "Ten copias de seguridad y planes de respaldo para volver a trabajar rápido si algo falla.",
+    short: "Vuelva a operar",
+    description: "Tenga copias de seguridad y planes de respaldo para volver a trabajar rápido si algo falla.",
     color: "recover",
   },
 };
@@ -317,4 +343,10 @@ export const DEVICE_LABEL: Record<Device, string> = {
   movil: "Solo móvil",
   pc: "Solo PC",
   ambos: "Móvil y PC",
+};
+
+export const EASE_LABEL: Record<Ease, string> = {
+  facil: "Fácil",
+  intermedio: "Intermedio",
+  avanzado: "Avanzado",
 };
