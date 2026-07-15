@@ -73,24 +73,25 @@
   --input: oklch(0.9 0.015 255);
   --ring: oklch(0.58 0.16 235);
 
-  --identify: oklch(0.6 0.16 225);
+  /* Colores institucionales por función NIST CSF */
+  --identify: oklch(0.55 0.17 245);           /* Azul */
   --identify-foreground: oklch(0.99 0.005 240);
-  --protect: oklch(0.58 0.18 275);
+  --protect: oklch(0.55 0.15 150);            /* Verde */
   --protect-foreground: oklch(0.99 0.005 240);
-  --recover: oklch(0.6 0.14 190);
-  --recover-foreground: oklch(0.99 0.005 240);
+  --recover: oklch(0.68 0.16 65);             /* Ámbar / naranja */
+  --recover-foreground: oklch(0.2 0.03 60);
 
   --gradient-hero: linear-gradient(120deg,
-    oklch(0.62 0.17 225) 0%,
-    oklch(0.58 0.18 265) 55%,
-    oklch(0.6 0.15 195) 100%);
-  --gradient-identify: linear-gradient(135deg, oklch(0.65 0.16 225), oklch(0.5 0.16 240));
-  --gradient-protect:  linear-gradient(135deg, oklch(0.6 0.18 275), oklch(0.48 0.18 260));
-  --gradient-recover:  linear-gradient(135deg, oklch(0.65 0.14 190), oklch(0.5 0.14 205));
+    oklch(0.55 0.17 245) 0%,
+    oklch(0.55 0.15 150) 55%,
+    oklch(0.68 0.16 65) 100%);
+  --gradient-identify: linear-gradient(135deg, oklch(0.6 0.17 245), oklch(0.45 0.17 255));
+  --gradient-protect:  linear-gradient(135deg, oklch(0.6 0.15 150), oklch(0.45 0.15 160));
+  --gradient-recover:  linear-gradient(135deg, oklch(0.72 0.16 65),  oklch(0.58 0.16 45));
 
-  --shadow-glow:         0 0 40px oklch(0.6 0.16 235 / 0.28);
-  --shadow-glow-protect: 0 0 40px oklch(0.58 0.18 275 / 0.28);
-  --shadow-glow-recover: 0 0 40px oklch(0.6 0.14 190 / 0.28);
+  --shadow-glow:         0 0 40px oklch(0.55 0.17 245 / 0.28);
+  --shadow-glow-protect: 0 0 40px oklch(0.55 0.15 150 / 0.28);
+  --shadow-glow-recover: 0 0 40px oklch(0.68 0.16 65 / 0.30);
 }
 
 .dark {
