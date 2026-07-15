@@ -20,8 +20,13 @@ export function Header() {
           <span className="grid h-9 w-9 place-items-center rounded-xl bg-[image:var(--gradient-hero)] shadow-[var(--shadow-glow)] transition-transform group-hover:scale-110">
             <Shield className="h-5 w-5 text-primary-foreground" strokeWidth={2.5} />
           </span>
-          <span className="font-display text-lg font-bold tracking-tight">
-            Cuida tu <span className="bg-[image:var(--gradient-hero)] bg-clip-text text-transparent">Negocio</span>
+          <span className="flex flex-col leading-tight">
+            <span className="font-display text-lg font-bold tracking-tight">
+              Cuida tu <span className="bg-[image:var(--gradient-hero)] bg-clip-text text-transparent">Negocio</span>
+            </span>
+            <span className="hidden text-[10px] font-medium uppercase tracking-widest text-muted-foreground sm:inline">
+              Basado en NIST CSF · Pasto
+            </span>
           </span>
         </Link>
 
@@ -45,7 +50,7 @@ export function Header() {
             to="/asistente"
             className="btn-glow inline-flex items-center gap-1.5 rounded-full bg-[image:var(--gradient-hero)] px-4 py-2 text-xs font-semibold text-primary-foreground md:text-sm"
           >
-            Recomiéndame
+            Diagnóstico
           </Link>
         </div>
       </div>

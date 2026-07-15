@@ -21,7 +21,7 @@ function NotFoundComponent() {
         <h1 className="text-7xl font-bold text-foreground">404</h1>
         <h2 className="mt-4 text-xl font-semibold text-foreground">Página no encontrada</h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          La página que buscás no existe o fue movida.
+          La página que busca no existe o fue movida.
         </p>
         <div className="mt-6">
           <Link
@@ -50,7 +50,7 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
           Algo no cargó bien
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Podés intentar de nuevo o volver al inicio.
+          Puede intentar de nuevo o volver al inicio.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
@@ -76,15 +76,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Cuida tu Negocio · Ciberseguridad simple para microcomercios" },
-      { name: "description", content: "Identificá, protegé y recuperá la información de tu negocio con herramientas verificadas y explicadas en lenguaje simple." },
+      { title: "Cuida tu Negocio · NIST CSF para microcomercios de Pasto" },
+      { name: "description", content: "Identifique, proteja y recupere la información de su microcomercio con herramientas verificadas, basadas en el marco NIST CSF y explicadas en lenguaje simple." },
       { name: "author", content: "Cuida tu Negocio" },
-      { property: "og:title", content: "Cuida tu Negocio · Ciberseguridad simple para microcomercios" },
-      { property: "og:description", content: "Identificá, protegé y recuperá la información de tu negocio con herramientas verificadas y explicadas en lenguaje simple." },
+      { property: "og:title", content: "Cuida tu Negocio · NIST CSF para microcomercios de Pasto" },
+      { property: "og:description", content: "Identifique, proteja y recupere la información de su microcomercio con herramientas verificadas, basadas en el marco NIST CSF y explicadas en lenguaje simple." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Cuida tu Negocio · Ciberseguridad simple para microcomercios" },
-      { name: "twitter:description", content: "Identificá, protegé y recuperá la información de tu negocio con herramientas verificadas y explicadas en lenguaje simple." },
+      { name: "twitter:title", content: "Cuida tu Negocio · NIST CSF para microcomercios de Pasto" },
+      { name: "twitter:description", content: "Identifique, proteja y recupere la información de su microcomercio con herramientas verificadas, basadas en el marco NIST CSF y explicadas en lenguaje simple." },
       { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/f4b71dba-75f6-413a-8f7d-664b9c0d18cf/id-preview-473000f9--6a20b666-1716-4b45-b8e5-ad061a9cded3.lovable.app-1783805407274.png" },
       { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/f4b71dba-75f6-413a-8f7d-664b9c0d18cf/id-preview-473000f9--6a20b666-1716-4b45-b8e5-ad061a9cded3.lovable.app-1783805407274.png" },
     ],

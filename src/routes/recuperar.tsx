@@ -4,22 +4,22 @@ import { PillarPage } from "@/components/PillarPage";
 export const Route = createFileRoute("/recuperar")({
   head: () => ({
     meta: [
-      { title: "Recuperar · Cuida tu Negocio" },
-      { name: "description", content: "Tené copias de seguridad y planes de restauración para volver a operar rápido si algo falla." },
+      { title: "Recuperar (NIST CSF) · Cuida tu Negocio" },
+      { name: "description", content: "Función Recuperar del NIST CSF: tenga copias de seguridad y un plan para volver a operar si algo falla." },
     ],
   }),
   component: () => (
     <PillarPage
       pillar="recuperar"
       intro={[
-        "Recuperar es tu red de seguridad: aunque hagas todo bien, algo puede fallar. Con backups y planes de respaldo, no perdés tu negocio.",
-        "Lo importante es que las copias sean automáticas y estén guardadas en un lugar distinto al equipo original.",
+        "Recuperar es la tercera función del NIST CSF y su red de seguridad: aunque haga todo bien, algo puede fallar. Con copias de seguridad y un plan de respaldo, usted no pierde su negocio.",
+        "Lo importante es que las copias sean automáticas y estén guardadas en un lugar distinto al computador o celular original.",
       ]}
       quickWins={[
-        "Activá una copia automática de tus documentos en Google Drive u OneDrive.",
-        "Guardá una copia mensual en un disco externo o servicio como Backblaze.",
-        "Si borraste algo sin querer, prueba con Recuva (PC) o DiskDigger (móvil).",
-        "Escribe en un papel los pasos a seguir si te roban el celular o falla la PC.",
+        "Active una copia automática de sus documentos en Google Drive u OneDrive.",
+        "Guarde una copia mensual en un disco externo o en un servicio como Backblaze.",
+        "Si borró algo sin querer, pruebe con Recuva (PC) o DiskDigger (celular).",
+        "Escriba en un papel los pasos a seguir si le roban el celular o le falla el computador.",
       ]}
     />
   ),

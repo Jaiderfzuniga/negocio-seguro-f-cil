@@ -1,11 +1,12 @@
 import { useMemo, useState } from "react";
 import { Search, X } from "lucide-react";
-import { TOOLS, type Budget, type Device, type Pillar } from "@/data/tools";
+import { TOOLS, type Budget, type Device, type Pillar, type Ease } from "@/data/tools";
 import { ToolCard } from "./ToolCard";
 
 type PillarFilter = Pillar | "todos";
 type DeviceFilter = Device | "todos";
 type BudgetFilter = Budget | "todos";
+type EaseFilter = Ease | "todos";
 
 interface Props {
   defaultPillar?: PillarFilter;
@@ -20,7 +21,7 @@ const DEVICE_OPTIONS: { value: DeviceFilter; label: string }[] = [
 ];
 
 const PILLAR_OPTIONS: { value: PillarFilter; label: string }[] = [
-  { value: "todos", label: "Todos los pilares" },
+  { value: "todos", label: "Todas las funciones NIST" },
   { value: "identificar", label: "Identificar" },
   { value: "proteger", label: "Proteger" },
   { value: "recuperar", label: "Recuperar" },
@@ -33,10 +34,18 @@ const BUDGET_OPTIONS: { value: BudgetFilter; label: string }[] = [
   { value: "pago", label: "De pago" },
 ];
 
+const EASE_OPTIONS: { value: EaseFilter; label: string }[] = [
+  { value: "todos", label: "Cualquier nivel" },
+  { value: "facil", label: "Fácil" },
+  { value: "intermedio", label: "Intermedio" },
+  { value: "avanzado", label: "Avanzado" },
+];
+
 export function ToolsCatalog({ defaultPillar = "todos", hidePillarFilter = false }: Props) {
   const [device, setDevice] = useState<DeviceFilter>("todos");
   const [pillar, setPillar] = useState<PillarFilter>(defaultPillar);
   const [budget, setBudget] = useState<BudgetFilter>("todos");
+  const [ease, setEase] = useState<EaseFilter>("todos");
   const [query, setQuery] = useState("");
 
   const filtered = useMemo(() => {
@@ -44,18 +53,20 @@ export function ToolsCatalog({ defaultPillar = "todos", hidePillarFilter = false
       if (device !== "todos" && t.device !== device) return false;
       if (pillar !== "todos" && t.pillar !== pillar) return false;
       if (budget !== "todos" && t.budget !== budget) return false;
+      if (ease !== "todos" && t.ease !== ease) return false;
       if (query.trim()) {
         const q = query.toLowerCase();
         if (!t.name.toLowerCase().includes(q) && !t.description.toLowerCase().includes(q)) return false;
       }
       return true;
     });
-  }, [device, pillar, budget, query]);
+  }, [device, pillar, budget, ease, query]);
 
   const clear = () => {
     setDevice("todos");
     if (!hidePillarFilter) setPillar("todos");
     setBudget("todos");
+    setEase("todos");
     setQuery("");
   };
 
@@ -84,8 +95,8 @@ export function ToolsCatalog({ defaultPillar = "todos", hidePillarFilter = false
       </div>
 
       {/* Secondary filters */}
-      <div className="mb-6 flex flex-col gap-3 md:flex-row md:items-center">
-        <div className="relative flex-1">
+      <div className="mb-6 flex flex-col gap-3 md:flex-row md:flex-wrap md:items-center">
+        <div className="relative min-w-[220px] flex-1">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <input
             value={query}
@@ -117,6 +128,17 @@ export function ToolsCatalog({ defaultPillar = "todos", hidePillarFilter = false
           ))}
         </select>
 
+        <select
+          value={ease}
+          onChange={(e) => setEase(e.target.value as EaseFilter)}
+          className="rounded-full border border-border/60 bg-card/60 px-4 py-2.5 text-sm outline-none focus:border-primary/60"
+          title="Facilidad de uso"
+        >
+          {EASE_OPTIONS.map((o) => (
+            <option key={o.value} value={o.value}>Facilidad: {o.label}</option>
+          ))}
+        </select>
+
         <button
           onClick={clear}
           className="inline-flex items-center gap-1 rounded-full border border-border/60 bg-card/60 px-4 py-2.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
@@ -131,7 +153,7 @@ export function ToolsCatalog({ defaultPillar = "todos", hidePillarFilter = false
 
       {filtered.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-border/60 bg-card/40 p-10 text-center text-sm text-muted-foreground">
-          No hay herramientas con esos filtros. Probá con otra combinación.
+          No hay herramientas con esos filtros. Pruebe con otra combinación.
         </div>
       ) : (
         <div className="stagger grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
