@@ -1,6 +1,6 @@
-import { ArrowUpRight, Smartphone, Monitor, Laptop } from "lucide-react";
+import { ArrowUpRight, Smartphone, Monitor, Laptop, Gauge } from "lucide-react";
 import type { Tool } from "@/data/tools";
-import { BUDGET_LABEL, DEVICE_LABEL } from "@/data/tools";
+import { BUDGET_LABEL, DEVICE_LABEL, EASE_LABEL } from "@/data/tools";
 import { Logo } from "./Logo";
 
 const pillarBadgeClass: Record<Tool["pillar"], string> = {
@@ -13,6 +13,12 @@ const pillarLabel: Record<Tool["pillar"], string> = {
   identificar: "Identificar",
   proteger: "Proteger",
   recuperar: "Recuperar",
+};
+
+const easeClass: Record<Tool["ease"], string> = {
+  facil: "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
+  intermedio: "border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300",
+  avanzado: "border-rose-500/40 bg-rose-500/10 text-rose-700 dark:text-rose-300",
 };
 
 function DeviceIcon({ device }: { device: Tool["device"] }) {
@@ -51,7 +57,11 @@ export function ToolCard({ tool }: { tool: Tool }) {
         <span className="rounded-full border border-border/60 bg-muted/40 px-2 py-0.5 text-muted-foreground">
           {BUDGET_LABEL[tool.budget]}
         </span>
+        <span className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 ${easeClass[tool.ease]}`}>
+          <Gauge className="h-3 w-3" /> {EASE_LABEL[tool.ease]}
+        </span>
       </div>
     </a>
   );
 }
+
