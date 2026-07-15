@@ -1,14 +1,15 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import { Send, Sparkles, RotateCcw } from "lucide-react";
-import { TOOLS, type Tool, type Device, type Budget } from "@/data/tools";
+import { useEffect, useRef, useState } from "react";
+import { Sparkles, RotateCcw } from "lucide-react";
+import { TOOLS, type Tool, type Device, type Budget, type Ease, type Pillar } from "@/data/tools";
 import { ToolCard } from "./ToolCard";
 
 type Answers = {
   dispositivo?: Device;
-  empleados?: "1" | "2-5" | "6-10";
-  actividad?: "tienda" | "online" | "servicios" | "mixto";
+  tipo?: "tienda" | "cacharreria" | "fritanguera" | "fruver" | "peluqueria" | "cigarreria" | "otro";
+  contrasenas?: "repito" | "distintas" | "gestor";
+  backups?: "nunca" | "aveces" | "automatico";
+  comodidad?: "poca" | "media" | "alta";
   presupuesto?: Budget | "cualquiera";
-  prioridad?: "identificar" | "proteger" | "recuperar" | "todo";
 };
 
 type Step = {
@@ -20,50 +21,62 @@ type Step = {
 const STEPS: Step[] = [
   {
     key: "dispositivo",
-    question: "¡Hola! Soy tu asistente de ciberseguridad. Para empezar, ¿qué dispositivos usas para trabajar en tu negocio?",
+    question:
+      "¡Hola! Soy su asistente de ciberseguridad, basado en el marco NIST CSF (Identificar, Proteger y Recuperar). Para comenzar, cuénteme: ¿qué dispositivos usa para manejar su negocio?",
     options: [
       { value: "movil", label: "Solo el celular" },
-      { value: "pc", label: "Solo la computadora" },
-      { value: "ambos", label: "Móvil y computadora" },
+      { value: "pc", label: "Solo el computador" },
+      { value: "ambos", label: "Celular y computador" },
     ],
   },
   {
-    key: "empleados",
-    question: "Perfecto. ¿Cuántas personas trabajan contigo actualmente?",
+    key: "tipo",
+    question: "¿Qué tipo de negocio maneja usted?",
     options: [
-      { value: "1", label: "Solo yo" },
-      { value: "2-5", label: "Entre 2 y 5" },
-      { value: "6-10", label: "Entre 6 y 10" },
+      { value: "tienda", label: "Tienda de barrio o granero" },
+      { value: "cacharreria", label: "Cacharrería o miscelánea" },
+      { value: "fritanguera", label: "Fritanguería o panadería" },
+      { value: "fruver", label: "Fruver o legumbrería" },
+      { value: "peluqueria", label: "Peluquería o barbería" },
+      { value: "cigarreria", label: "Cigarrería o licorera" },
+      { value: "otro", label: "Otro microcomercio" },
     ],
   },
   {
-    key: "actividad",
-    question: "Cuéntame un poco más: ¿a qué se dedica principalmente tu negocio?",
+    key: "contrasenas",
+    question: "Sobre sus contraseñas del correo, redes o punto de venta, ¿qué se acerca más a lo que hace hoy?",
     options: [
-      { value: "tienda", label: "Tienda o local físico" },
-      { value: "online", label: "Ventas online o por redes" },
-      { value: "servicios", label: "Servicios profesionales" },
-      { value: "mixto", label: "Un poco de todo" },
+      { value: "repito", label: "Uso la misma o son fáciles" },
+      { value: "distintas", label: "Uso distintas, pero las anoto en un papel" },
+      { value: "gestor", label: "Ya uso un gestor de contraseñas" },
+    ],
+  },
+  {
+    key: "backups",
+    question: "¿Hace usted copias de seguridad de los archivos importantes del negocio?",
+    options: [
+      { value: "nunca", label: "Nunca he hecho copias" },
+      { value: "aveces", label: "A veces, en una USB o el celular" },
+      { value: "automatico", label: "Sí, en la nube o de forma automática" },
+    ],
+  },
+  {
+    key: "comodidad",
+    question: "¿Qué tan cómodo se siente usted usando aplicaciones y páginas nuevas?",
+    options: [
+      { value: "poca", label: "Poco, prefiero que sea muy fácil" },
+      { value: "media", label: "Regular, aprendo con paciencia" },
+      { value: "alta", label: "Alta, me manejo bien con la tecnología" },
     ],
   },
   {
     key: "presupuesto",
-    question: "¿Cuánto puedes invertir en ciberseguridad por ahora?",
+    question: "¿Cuánto puede invertir por ahora en herramientas de ciberseguridad?",
     options: [
       { value: "gratis", label: "Solo herramientas gratuitas" },
       { value: "freemium", label: "Prefiero gratis, pero puedo pagar algo" },
       { value: "pago", label: "Puedo invertir en soluciones completas" },
-      { value: "cualquiera", label: "Muéstrame todas las opciones" },
-    ],
-  },
-  {
-    key: "prioridad",
-    question: "Última pregunta: ¿qué es lo más importante para ti en este momento?",
-    options: [
-      { value: "identificar", label: "Saber si mis datos ya fueron filtrados" },
-      { value: "proteger", label: "Blindar mis cuentas y equipos" },
-      { value: "recuperar", label: "Tener copias de seguridad confiables" },
-      { value: "todo", label: "Quiero un plan completo" },
+      { value: "cualquiera", label: "Muéstreme todas las opciones" },
     ],
   },
 ];
@@ -71,39 +84,68 @@ const STEPS: Step[] = [
 type Message =
   | { role: "bot"; text: string; options?: { value: string; label: string }[]; stepKey?: keyof Answers }
   | { role: "user"; text: string }
-  | { role: "bot-recommend"; tools: Tool[]; summary: string };
+  | { role: "bot-recommend"; tools: Tool[]; summary: string; priority: Pillar };
 
-function recommend(a: Answers): Tool[] {
+function easeFromComodidad(c: Answers["comodidad"]): Ease[] {
+  if (c === "poca") return ["facil"];
+  if (c === "media") return ["facil", "intermedio"];
+  return ["facil", "intermedio", "avanzado"];
+}
+
+function pillarPriority(a: Answers): Pillar {
+  // Puntúa la debilidad en cada función NIST
+  const score: Record<Pillar, number> = { identificar: 1, proteger: 1, recuperar: 1 };
+  if (a.contrasenas === "repito") score.proteger += 3;
+  if (a.contrasenas === "distintas") score.proteger += 1;
+  if (a.backups === "nunca") score.recuperar += 3;
+  if (a.backups === "aveces") score.recuperar += 1;
+  // Todos los microcomercios sin diagnóstico previo tienen debilidad en identificar
+  score.identificar += 2;
+  if (a.contrasenas === "repito" || a.backups === "nunca") score.identificar += 1;
+  const winner = (Object.keys(score) as Pillar[]).sort((x, y) => score[y] - score[x])[0];
+  return winner;
+}
+
+function recommend(a: Answers): { tools: Tool[]; priority: Pillar } {
   let pool = TOOLS.slice();
 
+  // Dispositivo
   if (a.dispositivo && a.dispositivo !== "ambos") {
     pool = pool.filter((t) => t.device === a.dispositivo || t.device === "ambos");
   }
 
+  // Presupuesto
   if (a.presupuesto && a.presupuesto !== "cualquiera") {
     if (a.presupuesto === "gratis") pool = pool.filter((t) => t.budget === "gratis");
     if (a.presupuesto === "freemium") pool = pool.filter((t) => t.budget !== "pago");
-    // "pago" allows everything
   }
 
-  const pick = (pillar: Tool["pillar"], n: number) =>
-    pool.filter((t) => t.pillar === pillar).slice(0, n);
+  // Facilidad de uso
+  const allowedEase = easeFromComodidad(a.comodidad);
+  pool = pool.filter((t) => allowedEase.includes(t.ease));
 
-  let result: Tool[] = [];
-  if (a.prioridad === "todo" || !a.prioridad) {
-    result = [...pick("identificar", 2), ...pick("proteger", 3), ...pick("recuperar", 2)];
-  } else {
-    result = [
-      ...pick(a.prioridad, 4),
-      ...pick(a.prioridad === "identificar" ? "proteger" : "identificar", 1),
-      ...pick("recuperar", 1),
-    ];
-  }
+  const priority = pillarPriority(a);
+  const pick = (p: Pillar, n: number) => pool.filter((t) => t.pillar === p).slice(0, n);
 
-  // Dedup + cap
+  const secondary: Pillar =
+    priority === "identificar" ? "proteger" : priority === "proteger" ? "recuperar" : "identificar";
+  const tertiary: Pillar = (["identificar", "proteger", "recuperar"] as Pillar[]).find(
+    (p) => p !== priority && p !== secondary,
+  )!;
+
+  const result = [...pick(priority, 3), ...pick(secondary, 2), ...pick(tertiary, 2)];
   const seen = new Set<string>();
-  return result.filter((t) => (seen.has(t.id) ? false : (seen.add(t.id), true))).slice(0, 7);
+  return {
+    tools: result.filter((t) => (seen.has(t.id) ? false : (seen.add(t.id), true))).slice(0, 7),
+    priority,
+  };
 }
+
+const PRIORITY_LABEL: Record<Pillar, string> = {
+  identificar: "Identificar",
+  proteger: "Proteger",
+  recuperar: "Recuperar",
+};
 
 export function Assistant() {
   const [answers, setAnswers] = useState<Answers>({});
@@ -130,11 +172,12 @@ export function Assistant() {
       if (next) {
         updated.push({ role: "bot", text: next.question, options: next.options, stepKey: next.key });
       } else {
-        const tools = recommend(newAnswers);
+        const { tools, priority } = recommend(newAnswers);
         updated.push({
           role: "bot-recommend",
           tools,
-          summary: `Excelente. Basándome en tu perfil, este es el kit de herramientas que te recomiendo (${tools.length} herramientas seleccionadas para tu negocio):`,
+          priority,
+          summary: `Gracias por sus respuestas. Según el marco NIST CSF, en su negocio la función más urgente a reforzar es «${PRIORITY_LABEL[priority]}». Le preparé este kit con ${tools.length} herramientas ajustadas a su dispositivo, su presupuesto y su nivel de comodidad con la tecnología.`,
         });
       }
       return updated;
@@ -158,7 +201,7 @@ export function Assistant() {
             <Sparkles className="h-4 w-4 text-primary-foreground" />
           </span>
           <div>
-            <p className="text-sm font-semibold">Asistente Cuida tu Negocio</p>
+            <p className="text-sm font-semibold">Diagnóstico NIST CSF</p>
             <p className="text-xs text-muted-foreground">
               {finished ? "Recomendación lista" : `Pregunta ${stepIdx + 1} de ${STEPS.length}`}
             </p>
@@ -209,7 +252,7 @@ export function Assistant() {
             // recommend
             return (
               <div key={i} className="fade-up space-y-4">
-                <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-muted/60 px-4 py-2.5 text-sm text-foreground">
+                <div className="max-w-[95%] rounded-2xl rounded-tl-sm bg-muted/60 px-4 py-2.5 text-sm text-foreground">
                   {msg.summary}
                 </div>
                 <div className="grid gap-3 sm:grid-cols-2">
@@ -225,8 +268,8 @@ export function Assistant() {
 
       <div className="border-t border-border/60 bg-background/40 px-4 py-3 text-center text-xs text-muted-foreground">
         {finished
-          ? "Puedes reiniciar la conversación para probar con otro perfil de negocio."
-          : "Selecciona una opción para continuar. Tus respuestas quedan solo en tu dispositivo."}
+          ? "Puede reiniciar la conversación para probar con otro perfil de negocio."
+          : "Seleccione una opción para continuar. Sus respuestas quedan solo en su dispositivo."}
       </div>
     </div>
   );
