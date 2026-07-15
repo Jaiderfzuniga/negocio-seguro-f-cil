@@ -4,22 +4,22 @@ import { PillarPage } from "@/components/PillarPage";
 export const Route = createFileRoute("/identificar")({
   head: () => ({
     meta: [
-      { title: "Identificar · Cuida tu Negocio" },
-      { name: "description", content: "Conocé qué proteger en tu negocio y detectá amenazas a tiempo con herramientas simples." },
+      { title: "Identificar (NIST CSF) · Cuida tu Negocio" },
+      { name: "description", content: "Función Identificar del NIST CSF: conozca qué proteger en su microcomercio y detecte amenazas a tiempo." },
     ],
   }),
   component: () => (
     <PillarPage
       pillar="identificar"
       intro={[
-        "Identificar es el primer paso: saber qué datos, cuentas y dispositivos son importantes para que tu negocio siga funcionando.",
-        "También significa detectar a tiempo si algo raro está pasando: una contraseña filtrada, un enlace sospechoso o un sitio web con virus.",
+        "Identificar es el primer paso del marco NIST CSF: saber qué datos, cuentas y dispositivos son importantes para que su negocio siga funcionando día a día.",
+        "También significa detectar a tiempo si algo raro está pasando: una contraseña filtrada, un enlace sospechoso enviado por WhatsApp o un sitio web que pretende engañar a sus clientes.",
       ]}
       quickWins={[
-        "Anota qué cuentas usas para trabajar (correo, redes, banco, ventas).",
-        "Revisá si tu email ya se filtró alguna vez en Have I Been Pwned.",
-        "Antes de abrir un archivo que te enviaron, escaneálo en VirusTotal.",
-        "Verifica si tu sitio web tiene virus con Sucuri SiteCheck.",
+        "Anote qué cuentas usa para trabajar (correo, redes sociales, banco, aplicación de ventas o domicilios).",
+        "Revise en Have I Been Pwned si su correo ya se filtró alguna vez.",
+        "Antes de abrir un archivo que le enviaron por WhatsApp o correo, analícelo en VirusTotal.",
+        "Si tiene página web para su tienda, verifique con Sucuri SiteCheck que no tenga virus.",
       ]}
     />
   ),
